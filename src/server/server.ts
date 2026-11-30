@@ -19,7 +19,7 @@ export function createApp(deps: AppDependencies = {}): Express {
     const app = express();
     const getPinnedRepos = deps.getPinnedRepos ?? defaultGetPinnedRepos;
 
-    // Render / reverse proxies terminate TLS before the request reaches us.
+    // Reverse proxies terminate TLS before the request reaches us.
     app.set('trust proxy', 1);
 
     const cache = new LRUCache<string, PinnedRepo[]>({ max: 500, ttl: 1000 * 60 * 5 });

@@ -4,7 +4,7 @@
 [![CI](https://github.com/alvinau0427/github-pinned-repo-api/actions/workflows/ci.yml/badge.svg)](https://github.com/alvinau0427/github-pinned-repo-api/actions/workflows/ci.yml) &nbsp;
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) &nbsp;
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) &nbsp;
-[![Swagger](https://img.shields.io/badge/-Swagger-6BA539?logo=swagger&logoColor=white)](https://github-pinned-repo-api.onrender.com/docs)
+[![Swagger](https://img.shields.io/badge/-Swagger-6BA539?logo=swagger&logoColor=white)](https://github-pinned-repo-api.vercel.app/docs)
 
 **Read any GitHub profile's pinned repositories without a personal access token.**
 
@@ -12,7 +12,7 @@ No token required · 5-min cache · 300 req/min
 
 ![UI with pinned repos](public/img-ui-screenshot.png)
 
-[Live demo](https://github-pinned-repo-api.onrender.com) · [Swagger docs](https://github-pinned-repo-api.onrender.com/docs) · [Example response](#example-response)
+[Live demo](https://github-pinned-repo-api.vercel.app) · [Swagger docs](https://github-pinned-repo-api.vercel.app/docs) · [Example response](#example-response)
 
 ## Why this exists
 
@@ -35,7 +35,7 @@ Then open `http://localhost:3000/` for the UI or `http://localhost:3000/api/alvi
 To try the hosted API without installing:
 
 ```bash
-curl https://github-pinned-repo-api.onrender.com/api/alvinau0427
+curl https://github-pinned-repo-api.vercel.app/api/alvinau0427
 ```
 
 ## What you get
@@ -80,13 +80,13 @@ Embed the endpoint with one fetch call:
 
 ```js
 const repos = await fetch(
-  'https://github-pinned-repo-api.onrender.com/api/alvinau0427'
+  'https://github-pinned-repo-api.vercel.app/api/alvinau0427'
 ).then((res) => res.json())
 ```
 
 ## API
 
-**[View Interactive Swagger Docs](https://github-pinned-repo-api.onrender.com/docs)**
+**[View Interactive Swagger Docs](https://github-pinned-repo-api.vercel.app/docs)**
 
 ### Endpoint
 
@@ -97,7 +97,7 @@ GET /api/:username
 ### Example request
 
 ```
-https://github-pinned-repo-api.onrender.com/api/alvinau0427
+https://github-pinned-repo-api.vercel.app/api/alvinau0427
 ```
 
 ### Example response
@@ -110,7 +110,7 @@ https://github-pinned-repo-api.onrender.com/api/alvinau0427
     "link": "https://github.com/alvinau0427/github-pinned-repo-api",
     "description": "Get GitHub pinned repository contents without using personal access token",
     "image": "https://opengraph.githubassets.com/1/alvinau0427/github-pinned-repo-api",
-    "website": "https://github-pinned-repo-api.onrender.com",
+    "website": "https://github-pinned-repo-api.vercel.app",
     "language": "TypeScript",
     "languageColor": "#3178c6",
     "stars": 1,
@@ -160,7 +160,7 @@ GitHub Actions runs `npm run build` and `npm test` on every push and PR.
 src/
 ├── client/                 # Frontend logic (fetch + render)
 ├── server/
-│   ├── app.ts              # Entry point, cron keep-alive
+│   ├── app.ts              # Entry point (local dev)
 │   ├── server.ts           # Express app, routes, cache, rate limit
 │   ├── swagger.ts          # OpenAPI spec
 │   ├── errors.ts           # HttpError
@@ -181,7 +181,7 @@ tests/                      # Parser + API regression tests
 ## Limits
 
 > [!IMPORTANT]
-> The public Render instance at `https://github-pinned-repo-api.onrender.com` is best-effort. For production use, self-host this instance.
+> The public Vercel instance at `https://github-pinned-repo-api.vercel.app` is best-effort. For production use, self-host this instance.
 
 > [!NOTE]
 > `GET /api/:username` keeps its original path, method and response fields. New fields are additive only.
